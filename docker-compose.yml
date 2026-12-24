@@ -1,0 +1,24 @@
+services:
+  web:
+    image: node:22-alpine
+    working_dir: /srv
+    volumes: ["./app:/srv:ro"]
+    command: node server.js
+    environment:
+      BREAK: ${BREAK:-false}
+    ports: ["3000:3000"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 3s
+      retries: 10
+  chrome:
+    image: selenium/standalone-chrome:latest
+    shm_size: 2gb
+    ports: ["4444:4444"]
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:4444/status"]
+      interval: 3s
+      retries: 20

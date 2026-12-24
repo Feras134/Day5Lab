@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Lab API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "health is ok",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('health is ok', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().status).to.eql('ok');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "add 2 and 3",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/add?a=2&b=3"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('add 2 and 3', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().result).to.eql(5);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "add 10 and 5",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/add?a=10&b=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('add 10 and 5', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().result).to.eql(15);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "valid login",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/login?user=student&pass=lab123"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('valid login', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().ok).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "wrong password",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/login?user=student&pass=bad"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('wrong password', () => {",
+              "  pm.response.to.have.status(401);",
+              "  pm.expect(pm.response.json().ok).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "unknown route",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/nope"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('unknown route', () => {",
+              "  pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

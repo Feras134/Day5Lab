@@ -1,0 +1,12 @@
+{
+  "name": "qa-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app/server.js",
+    "unit": "c8 --include=app/** --reports-dir=reports/coverage --reporter=text --reporter=json-summary node --test unit-tests/app.test.js",
+    "api": "newman run api-tests/collection.json -r cli,junit --reporter-junit-export reports/api.xml",
+    "mask": "node scripts/mask.js"
+  },
+  "devDependencies": { "c8": "^10.1.0", "newman": "^6.2.0" }
+}

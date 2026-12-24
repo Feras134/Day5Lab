@@ -1,0 +1,4 @@
+node_modules/
+reports/
+ui-tests/target/
+allure-report/
